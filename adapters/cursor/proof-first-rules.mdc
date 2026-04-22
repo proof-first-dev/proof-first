@@ -1,0 +1,41 @@
+---
+description: Proof-First Development — Confidence gates, evidence grading, and adversarial verification
+globs:
+alwaysApply: true
+---
+
+# Proof-First Verification Rules
+
+## Behavioral Baseline
+
+1. **Ask before assuming.** If uncertain, list interpretations and ask.
+2. **Minimum code.** No unrequested features or abstractions.
+3. **Surgical changes.** Every diff line traces to the user's request.
+4. **Success criteria first.** Define what "done" looks like before coding.
+
+## Confidence Gate
+
+Before any non-trivial change, verify:
+
+- **Round 1 (Positive):** What evidence supports this? Grade: 🟢 confirmed | 🟡 inferred | 🔴 hypothesis
+- **Round 2 (Adversarial):** What would disprove this? Simplest alternative?
+- **Round 3 (Blast radius):** What else could break?
+
+≥95% confidence → proceed. <80% → stop and ask.
+
+## Evidence Grading
+
+Tag every claim: 🟢 code-verified | 🟡 inferred | 🔴 hypothesis.
+Never present 🔴 as 🟢.
+
+## Fix-Rethink
+
+Same fix fails twice → STOP → discard hypothesis → 2+ new candidates → adversarial check each.
+
+## Step Execution
+
+One change → verify → next change. Never stack unverified changes.
+
+## Self-Audit
+
+Before any conclusion: "What if I'm wrong?" / "What am I ignoring?" / "What's the strongest counter-argument?"
